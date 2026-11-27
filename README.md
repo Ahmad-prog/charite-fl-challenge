@@ -1,6 +1,28 @@
 # Technical Take-Home Challenge
 ## Privacy-Preserving Clinical AI and Cross-Silo Federated Learning
 
+> ## Running this submission
+>
+> ```bash
+> make install     # pip install -r requirements.txt
+> make run         # de-id + extraction + federated readmission -> outputs/validation_predictions.jsonl
+> make evaluate    # score the predictions against the public validation set
+> make test        # run the unit tests
+> ```
+>
+> Or with Docker (offline, pinned deps):
+>
+> ```bash
+> docker build -t charite-fl .
+> docker run --rm charite-fl --train data/train.jsonl --input data/validation_inputs.jsonl \
+>   --output /tmp/predictions.jsonl --artifacts-dir /tmp/artifacts
+> ```
+>
+> The approach, results and privacy analysis are in **REPORT.md**; AI tool use is
+> disclosed in **AI_USAGE.md**. The original challenge brief follows below.
+>
+> ---
+
 ### Purpose
 
 This challenge evaluates applied machine learning, clinical NLP, privacy reasoning, federated-learning fundamentals, software engineering, and independent problem solving. The benchmark uses only generated synthetic data. It contains no patient data and must not be interpreted clinically.
