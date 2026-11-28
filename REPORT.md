@@ -12,8 +12,10 @@ reference (0.792)**. Against independent per-site models (0.764) the gap is
 **+0.028 with a 95% bootstrap CI of [-0.04, +0.10]**, so it is not distinguishable
 from zero at this sample size. The defensible conclusion is therefore operational,
 not a bold accuracy win: **federation loses no measurable accuracy versus pooling,
-while each node's rows never leave the building** (only a 13-number weight vector
-is exchanged per round). A client-level DP-FedAvg variant adds a correct Renyi-DP
+while each node's rows never leave the building** (per round only a 13-number weight
+vector is exchanged; the one shared global quantity beyond that is the feature
+standardizer, fit on pooled statistics, which a strict deployment would obtain by
+secure aggregation, see section 8). A client-level DP-FedAvg variant adds a correct Renyi-DP
 budget; at epsilon ~= 50 it costs a real ~0.20 AUC on this 3-node toy scale, which
 we report honestly rather than hide. The served model is the non-DP federated model.
 
@@ -114,7 +116,10 @@ out-of-fold predictions.
 | Federated + DP (z=1) | 0.593 [0.47, 0.71] | 0.524 | 0.231 | 0.511 |
 
 **Reading the result.** Federated learning recovers essentially all of the
-centralized accuracy (0.792 vs 0.792). Against independent local models the point
+centralized accuracy (0.792 vs 0.792). For this convex, full-batch objective the
+two are expected to coincide, because FedAvg's fixed point is the pooled optimum,
+so the match is a correctness check on the aggregation rather than a surprising
+accuracy gain. Against independent local models the point
 estimate is higher (0.792 vs 0.764), but the **paired-bootstrap gap is +0.028 with
 a 95% CI of [-0.04, +0.10]**, so on 120 patients this is not a statistically
 significant improvement. The honest, defensible conclusion is therefore
@@ -198,8 +203,11 @@ claimed, because every node participates in every round.
 
 - **Benchmark limitations.** The data is templated and small; perfect validation
   de-id/extraction will not transfer unchanged to real records, and the readmission
-  label is synthetic. The 30-case public split is too small for model selection, so
-  we rely on 5-fold cross-validation.
+  label is synthetic. On the held-out 30-case public split the readmission score is
+  lower (near 0.66), and its per-site breakdown (n is about 10 per site) is too
+  small to interpret, so we select the model by 5-fold cross-validation on the 120
+  notes but report the held-out figure plainly rather than leading with the
+  cross-validated one.
 - **Our implementation.** The rule-based NER may miss unseen formatting variants in
   the hidden set; a learned NER ensembled behind the same interface would improve
   coverage of unseen formats. The shared standardizer uses pooled training statistics; a strict

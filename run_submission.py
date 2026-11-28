@@ -182,7 +182,9 @@ def main() -> None:
         "nodes": {s: {"n": int(len(y)), "prevalence": round(float(np.mean(y)), 3)}
                    for s, (xx, y) in sites.items()},
         "communication": {
-            "exchanged": "model weight vector only; raw patient rows never leave a node",
+            "exchanged": ("model weight vector per round; raw patient rows never leave a node. "
+                          "The feature standardizer is fit on pooled training statistics, which a "
+                          "strict deployment would obtain by secure aggregation (see limitations)."),
             "payload_floats_per_node_per_direction_per_round": payload_floats,
             "rounds": FED_CFG["rounds"],
         },

@@ -10,7 +10,7 @@
 > make test        # run the unit tests
 > ```
 >
-> Or with Docker (offline, pinned deps):
+> Or with Docker (no network access at runtime):
 >
 > ```bash
 > docker build -t charite-fl .

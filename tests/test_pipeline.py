@@ -108,7 +108,7 @@ def test_fedavg_agrees_with_pooled_and_converges():
     sites = {"a": (X[:30], y[:30]), "b": (X[30:], y[30:])}
     fed, history = M.train_federated(sites, 4, rounds=60, local_epochs=5, lr=0.3, l2=1e-3, seed=0)
     centralized = M.train_centralized(X, y, epochs=300, lr=0.3, l2=1e-3)
-    assert np.sign(fed.w[0]) == np.sign(centralized.w[0])   # same dominant direction
+    assert np.allclose(fed.w, centralized.w, atol=0.05)     # converges to the pooled optimum
     assert history[-1] < history[0]                          # update norm shrinks -> converges
 
 

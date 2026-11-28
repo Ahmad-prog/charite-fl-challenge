@@ -249,7 +249,7 @@ def extract_clinical_data(note: str) -> dict[str, Any]:
     systolic_bp = _first_number(r"(?:\bbp\b|blood pressure)\s*[=:]?\s*(\d{2,3})(?:\s*/|\s+over\s+)", note)
     creatinine = _creatinine(note)
     hemoglobin = _hemoglobin(note)
-    lvef = _first_number(r"(?:lvef|\bef\b|ejection fraction(?: approximately)?)\s*[=:]?\s*(\d{2})", note)
+    lvef = _first_number(r"(?:lvef|\bef\b|ejection fraction(?: approximately)?)\s*(?:of\s*)?[=:]?\s*(\d{1,3})", note)
 
     if any(token in lower for token in ("never smoked", "non-smoker", "no tobacco use")):
         smoking = "never"
